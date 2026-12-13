@@ -1,0 +1,125 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #202124;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* Add Class Dropdown */
+.add-class-dropdown {
+    position: relative;
+}
+
+.add-class-btn {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #f1f3f4;
+    color: #3c4043;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.add-class-btn:hover {
+    background: #e8eaed;
+}
+
+.add-class-menu {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 180px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+    z-index: 1000;
+    padding: 8px 0;
+}
+
+.add-class-menu.show {
+    display: block;
+}
+
+.add-class-menu a {
+    display: block;
+    padding: 12px 18px;
+    color: #3c4043;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.add-class-menu a:hover {
+    background: #f1f3f4;
+}
+.class-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.class-card-actions {
+    padding: 10px 15px;
+    background: #fff;
+    border-radius: 0 0 8px 8px;
+}
+
+.archive-class-btn {
+    padding: 8px 14px;
+    border: 1px solid #dc3545;
+    border-radius: 5px;
+    background: #fff;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.archive-class-btn:hover {
+    background: #dc3545;
+    color: #fff;
+}
+
+.archived-label {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 10px;
+    background: #f1f3f5;
+    color: #6c757d;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.unarchive-class-btn {
+    padding: 8px 14px;
+    border: 1px solid #198754;
+    border-radius: 5px;
+    background: #fff;
+    color: #198754;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.unarchive-class-btn:hover {
+    background: #198754;
+    color: #fff;
+}
+

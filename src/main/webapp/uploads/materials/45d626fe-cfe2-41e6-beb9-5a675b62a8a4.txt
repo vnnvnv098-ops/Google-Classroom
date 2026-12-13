@@ -1,0 +1,13 @@
+Tt1234567
+Ad1234567
+Aa1234567
+<div class="text-end mb-3">
+   <button type="submit" class="btn btn-primary">  
+ <div class="col-12 col-md-6 col-lg-4"
+     th:each="course : ${courseList}">
+
+<!-- ❌ ဒီ တစ်စုလုံးကို ဖျက်လိုက်ပါ -->
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-webmvc</artifactId>
+</dependency>

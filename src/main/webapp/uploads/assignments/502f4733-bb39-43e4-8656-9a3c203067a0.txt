@@ -1,0 +1,68 @@
+CREATE DEFINER=`root`@`localhost` PROCEDURE `get_customernames`(in p_addr varchar(200) ,out c_names varchar(1000))
+BEGIN
+
+declare cname varchar(50);
+declare ccount int default 0;
+DECLARE cur CURSOR for SELECT fullname FROM customers WHERE address=p_addr;
+set c_names='';
+ SELECT count(*) into ccount FROM customers WHERE address=p_addr;
+	open cur;
+    fetch cur into cname;
+    set c_names=concat(cname,',');
+       fetch cur into cname;
+    set c_names=concat(cname,',',c_names);
+       fetch cur into cname;
+    set c_names=concat(cname,',',c_names);
+    
+    close cur;
+END
+
+Stored Procedure ဆိုတာ Database ထဲမှာ SQL Statements တွေကို စုစည်းပြီး နာမည်တစ်ခုပေးကာ သိမ်းထားနိုင်တဲ့ SQL Program တစ်ခုပါ။
+
+
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `get_customernames`(
+    IN p_addr VARCHAR(200),
+    OUT c_names VARCHAR(1000)
+)
+BEGIN
+
+    DECLARE cname VARCHAR(50);
+    DECLARE ccount INT DEFAULT 0;
+    DECLARE i INT DEFAULT 0;
+
+    DECLARE cur CURSOR FOR
+        SELECT fullname
+        FROM customers
+        WHERE address = p_addr;
+
+    SET c_names = '';
+
+    SELECT COUNT(*) INTO ccount
+    FROM customers
+    WHERE address = p_addr;
+
+    OPEN cur;
+
+    WHILE i < ccount DO
+
+        FETCH cur INTO cname;
+
+        IF i = 0 THEN
+            SET c_names = cname;
+        ELSE
+            SET c_names = CONCAT(c_names, ', ', cname);
+        END IF;
+
+        SET i = i + 1;
+
+    END WHILE;
+
+    CLOSE cur;
+
+END
+
+
+
+
+

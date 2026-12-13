@@ -1,0 +1,49 @@
+/* =========================================================
+   FLEX LAYOUT (HEADER & SIDEBAR FIXED, FULL CONTENT VISIBLE)
+   ========================================================= */
+
+/* 1. Page Body - Layout Frame မပျက်စေရန် Flexible ထားမည် */
+body.teacher-layout-page {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+}
+
+/* 2. Top Header (အပေါ်ဆုံးတွင် အသေငြိမ်မည်) */
+header.teacher-header {
+  position: sticky !important;
+  top: 0;
+  z-index: 1030;
+  flex-shrink: 0 !important;
+}
+
+/* 3. Middle Main Layout Wrapper */
+.teacher-layout {
+  display: flex !important;
+  flex: 1 0 auto !important;
+  width: 100% !important;
+}
+
+/* 4. Left Sidebar (ဘယ်ဘက်တွင် အသေငြိမ်မည်) */
+.teacher-sidebar {
+  width: 260px !important;
+  flex-shrink: 0 !important;
+  position: sticky !important;
+  top: 76px; /* Header အမြင့်အတိုင်း */
+  height: calc(100vh - 76px) !important;
+  overflow-y: auto !important;
+}
+
+/* 5. Center Main Content (အလယ်က Content အလိုအလျောက် နေရာယူမည်) */
+.teacher-main {
+  flex: 1 !important;
+  min-width: 0 !important; /* Screen မလျှံထွက်စေရန် */
+  padding: 24px 30px;
+}
+
+/* 6. Footer (အောက်ဆုံးတွင် မပျောက်ဘဲ ပုံမှန်အတိုင်း ပေါ်မည်) */
+footer, .footer, [th\:replace*="footer"] {
+  flex-shrink: 0 !important;
+  width: 100% !important;
